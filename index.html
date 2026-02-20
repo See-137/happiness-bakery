@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happiness | עוגות בנטו מעוצבות</title>
+    <meta name="description" content="עוגות בנטו מעוצבות בהתאמה אישית לאירועים מיוחדים. באר שבע והסביבה, איסוף בלבד.">
+    <meta name="theme-color" content="#FDF8F4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="images/logo.jpg" alt="Happiness לוגו" width="42" height="42">
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="פתח תפריט">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" data-section="about">אודות</a></li>
+                <li><a href="#gallery" data-section="gallery">גלריה</a></li>
+                <li><a href="#testimonials" data-section="testimonials">המלצות</a></li>
+                <li><a href="#contact" class="nav-cta-link">צור קשר</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Mobile menu backdrop -->
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge animate-hero" style="--delay: 0s">
+                <span>&#10022;</span> אפייה בעבודת יד <span>&#10022;</span>
+            </div>
+            <img src="images/logo.jpg" alt="Happiness - עוגות בנטו" class="hero-logo animate-hero" style="--delay: 0.1s" width="170" height="170">
+            <h1 class="hero-title animate-hero" style="--delay: 0.25s">
+                עוגות בנטו מעוצבות
+                <span class="title-accent">בהתאמה אישית</span>
+            </h1>
+            <p class="hero-subtitle animate-hero" style="--delay: 0.4s">עיצובים עדינים ויצירתיים לכל אירוע מיוחד<br><span class="hero-location">&#9679; באר שבע והסביבה · איסוף בלבד</span></p>
+            <div class="hero-cta animate-hero" style="--delay: 0.55s">
+                <a href="tel:0507842532" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    התקשרו עכשיו
+                </a>
+                <a href="https://wa.me/972507842532" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="https://www.instagram.com/happ_iness_by_inessa_hanukayev/" target="_blank" rel="noopener" class="btn btn-outline">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                </a>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator animate-hero" style="--delay: 1s">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decorative section divider -->
+    <div class="section-divider">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,40 C300,0 900,0 1200,40 L1200,40 L0,40 Z" fill="var(--surface)"/></svg>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <span class="section-label animate-on-scroll">&#10045; מי אנחנו</span>
+            <h2 class="section-title animate-on-scroll">כל חגיגה מתחילה בפרטים הקטנים</h2>
+            <p class="about-text animate-on-scroll">
+                ב-<strong>Happiness</strong> אנחנו יוצרים עוגות בנטו מעוצבות בעבודת יד, בהתאמה אישית מלאה — מעיצוב ועד טעם. כל עוגה נאפית טרייה עם חומרי גלם איכותיים ואהבה.
+            </p>
+            <div class="features">
+                <div class="feature-card glass-card animate-on-scroll" style="--stagger: 0">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                    </div>
+                    <h3>עיצוב אישי</h3>
+                    <p>כל עוגה מעוצבת בהתאמה מלאה לאירוע שלכם — שם, דמות אהובה, או כל רעיון שתחלמו עליו</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll" style="--stagger: 1">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>טרי ואיכותי</h3>
+                    <p>חומרי גלם משובחים, אפייה טרייה ליום האירוע — בלי פשרות על הטעם</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll" style="--stagger: 2">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>לכל אירוע</h3>
+                    <p>ימי הולדת, מסיבות, הפתעות במשרד — עוגת בנטו מושלמת לכל רגע מיוחד</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <span class="section-label animate-on-scroll">&#10045; גלריה</span>
+            <h2 class="section-title animate-on-scroll">העוגות שלנו</h2>
+            <p class="section-subtitle animate-on-scroll">כל עוגה היא יצירה ייחודית — הנה כמה מהעבודות האחרונות שלנו</p>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item--tall animate-on-scroll" data-index="0" style="--stagger: 0">
+                    <img src="images/gallery/cake-1.png" alt="עוגת בנטו פרחונית עם ורדים וסרטים" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">עוגה פרחונית</span>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll" data-index="1" style="--stagger: 1">
+                    <img src="images/gallery/cake-2.png" alt="עוגת בנטו אלגנטית בשחור" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">אלגנט שחור</span>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll" data-index="2" style="--stagger: 2">
+                    <img src="images/gallery/cake-3.png" alt="עוגה קלאסית עם דובדבנים" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">קלאסיקה</span>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll" data-index="3" style="--stagger: 3">
+                    <img src="images/gallery/cake-4.png" alt="עוגת בנטו עם עלים ירוקים" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">עיצוב עלים</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item--wide animate-on-scroll" data-index="4" style="--stagger: 4">
+                    <img src="images/gallery/cake-5.png" alt="עוגת יום הולדת ספיידרמן" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">יום הולדת</span>
+                    </div>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/happ_iness_by_inessa_hanukayev/" target="_blank" rel="noopener" class="gallery-cta animate-on-scroll">
+                <span>עוד עוגות באינסטגרם שלנו</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <dialog class="lightbox" id="lightbox">
+        <button class="lightbox-close" aria-label="סגור">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-prev" aria-label="הקודם">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-next" aria-label="הבא">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </dialog>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <span class="section-label animate-on-scroll">&#10045; המלצות</span>
+            <h2 class="section-title animate-on-scroll">מה הלקוחות אומרים</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card animate-on-scroll" style="--stagger: 0">
+                    <div class="testimonial-avatar" style="--avatar-bg: var(--accent)">ר</div>
+                    <div class="testimonial-stars">
+                        <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <p>תודה על עוגה יפה וטעימה שהפכה את האירוע שלנו למיוחד!</p>
+                    <span class="testimonial-author">רינת מ.</span>
+                </div>
+                <div class="testimonial-card glass-card animate-on-scroll" style="--stagger: 1">
+                    <div class="testimonial-avatar" style="--avatar-bg: var(--rose)">ש</div>
+                    <div class="testimonial-stars">
+                        <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <p>העוגה יצאה מקצועית ויפהפייה — הבת שלי בת ה-10 עפה על העיצוב עם הדמות האהובה עליה.</p>
+                    <span class="testimonial-author">שרית ל.</span>
+                </div>
+                <div class="testimonial-card glass-card animate-on-scroll" style="--stagger: 2">
+                    <div class="testimonial-avatar" style="--avatar-bg: #B8D4E8">א</div>
+                    <div class="testimonial-stars">
+                        <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <p>עוגות מגניבות וטעימות — בדיוק מה שהמנהל שלנו היה צריך למסיבת הפתעה במשרד.</p>
+                    <span class="testimonial-author">אלון ד.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer class="contact" id="contact">
+        <div class="container">
+            <span class="section-label section-label--light animate-on-scroll">&#10045; בואו נדבר</span>
+            <h2 class="section-title section-title--light animate-on-scroll">רוצים לחגוג?</h2>
+            <p class="contact-subtitle animate-on-scroll">דברו איתנו ונעצב יחד את העוגה המושלמת לאירוע שלכם</p>
+            <div class="contact-buttons animate-on-scroll">
+                <a href="tel:0507842532" class="btn btn-primary btn-lg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    050-7842532
+                </a>
+                <a href="https://wa.me/972507842532" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="https://www.instagram.com/happ_iness_by_inessa_hanukayev/" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                </a>
+            </div>
+            <div class="contact-info animate-on-scroll">
+                <p>באר שבע והסביבה · איסוף בלבד</p>
+                <p>להזמנות: <a href="tel:0507842532" class="contact-phone-link">050-7842532</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <p>&copy; 2026 Happiness. כל הזכויות שמורות.</p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/happ_iness_by_inessa_hanukayev/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://wa.me/972507842532" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/972507842532" target="_blank" rel="noopener" class="fab-whatsapp" aria-label="שלחו הודעה בוואטסאפ" id="fabWhatsapp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
