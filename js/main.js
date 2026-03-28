@@ -150,8 +150,8 @@
     lightbox.addEventListener('touchend', function (e) {
         var diff = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(diff) > 50) {
-            // RTL: swipe right = prev, swipe left = next
-            navigate(diff > 0 ? -1 : 1);
+            // RTL: swipe right = next, swipe left = prev
+            navigate(diff > 0 ? 1 : -1);
         }
     }, { passive: true });
 
@@ -172,4 +172,10 @@
     }, { threshold: 0.3 });
 
     fabObserver.observe(document.getElementById('hero'));
+
+    // --- Dynamic Copyright Year ---
+    var copyrightEl = document.querySelector('.footer-bottom p');
+    if (copyrightEl) {
+        copyrightEl.textContent = '\u00A9 ' + new Date().getFullYear() + ' Happiness. כל הזכויות שמורות.';
+    }
 })();
