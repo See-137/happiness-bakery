@@ -112,6 +112,7 @@
         lightboxImg.alt = alts[currentIndex];
         updateCounter();
         lightbox.showModal();
+        document.querySelector('.lightbox-close').focus();
     }
 
     function closeLightbox() {
