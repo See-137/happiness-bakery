@@ -1,0 +1,24 @@
+{
+  "name": "Happiness - עוגות בנטו מעוצבות",
+  "short_name": "Happiness",
+  "description": "עוגות בנטו מעוצבות בהתאמה אישית לאירועים מיוחדים",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F4",
+  "theme_color": "#FDF8F4",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "images/logo.jpg",
+      "sizes": "170x170",
+      "type": "image/jpeg"
+    }
+  ]
+}
