@@ -39,7 +39,7 @@ npx serve .
 
 ## TODO
 
-- [ ] Convert gallery PNGs to WebP (currently 2.85MB total — target <500KB with WebP + compression)
-- [ ] Add `<picture>` elements with WebP source and PNG fallback
+- [x] Convert gallery PNGs to WebP (2.8MB → 149KB, 95% reduction)
+- [x] Add `<picture>` elements with WebP source and PNG fallback
 - [ ] Add Google Analytics or privacy-friendly analytics (Plausible, Umami)
 - [ ] Link testimonials to actual Google Reviews page
