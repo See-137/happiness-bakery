@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Happiness</title>
+    <meta name="theme-color" content="#FDF8F4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            background: var(--bg);
+        }
+        .error-code {
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 800;
+            color: var(--border);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .error-title {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .error-text {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-page">
+        <div class="error-code">404</div>
+        <h1 class="error-title">הדף לא נמצא</h1>
+        <p class="error-text">מצטערים, הדף שחיפשתם לא קיים.</p>
+        <a href="/happiness-bakery/" class="btn btn-primary">
+            חזרה לדף הבית
+        </a>
+    </div>
+</body>
+</html>

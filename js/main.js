@@ -154,7 +154,7 @@
     galleryItems.forEach(function (item) {
         var img = item.querySelector('img');
         if (img) {
-            images.push(img.src);
+            images.push(img.currentSrc || img.src);
             alts.push(img.alt);
         }
     });
