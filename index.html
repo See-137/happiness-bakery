@@ -219,7 +219,7 @@
     </section>
 
     <!-- Lightbox -->
-    <dialog class="lightbox" id="lightbox">
+    <dialog class="lightbox" id="lightbox" aria-label="תצוגת תמונה מוגדלת">
         <button class="lightbox-close" aria-label="סגור">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -229,8 +229,8 @@
         <button class="lightbox-nav lightbox-next" aria-label="הבא">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <div class="lightbox-counter" id="lightboxCounter"></div>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <div class="lightbox-counter" id="lightboxCounter" dir="ltr"></div>
+        <img class="lightbox-img" id="lightboxImg" alt="">
     </dialog>
 
     <!-- Testimonials Section -->

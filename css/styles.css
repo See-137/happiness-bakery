@@ -799,6 +799,11 @@ a {
     background: transparent;
 }
 
+/* Scroll lock while the lightbox is open (class set in main.js) */
+html.lightbox-open {
+    overflow: hidden;
+}
+
 .lightbox-img {
     max-width: 88vw;
     max-height: 82vh;
