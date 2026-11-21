@@ -201,6 +201,7 @@
         var newSrc = bestSrc(images[currentIndex]);
         var tempImg = new Image();
         tempImg.onload = function () {
+            if (!lightbox.open) return; // closed while the next image was loading
             lightboxImg.src = newSrc;
             lightboxImg.alt = alts[currentIndex];
             lightboxImg.style.opacity = '1';
