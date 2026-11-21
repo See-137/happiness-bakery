@@ -4,42 +4,49 @@ A single-page website for **Happiness**, a custom bento cake bakery based in Bee
 
 Live site: [https://see-137.github.io/happiness-bakery/](https://see-137.github.io/happiness-bakery/)
 
-## Tech Stack
+## Tech stack
 
-- Vanilla HTML, CSS, JavaScript (no frameworks, no build tools)
-- Google Fonts: Heebo + Playfair Display
-- Deployed via GitHub Pages from the `master` branch
+- Plain HTML, CSS and JavaScript. No framework, no build step.
+- Deployed by GitHub Pages straight from the `master` branch root (no Actions workflow).
+- Self-hosted fonts in `fonts/` (SIL Open Font License, licence texts alongside):
+  Frank Ruhl Libre (headings) and Assistant (body), subset to Hebrew + basic Latin.
+- No tracking, no cookies, no third-party requests. A strict `Content-Security-Policy` meta tag
+  (`default-src 'none'`, `connect-src 'none'`, `form-action 'none'`) allows only this site's own files,
+  so there are no inline scripts or `style` attributes.
 
-## Features
+## Files
 
-- Responsive design with RTL (Hebrew) support
-- Glass-card UI with `backdrop-filter`
-- Image lightbox with keyboard and touch navigation
-- Scroll-triggered animations with `IntersectionObserver`
-- Floating WhatsApp CTA button
-- `prefers-reduced-motion` media query support
+- `index.html`, `404.html`: the pages (Hebrew, right-to-left).
+- `css/site.css`: design tokens (colours with measured contrast in the header comment), layout, motion.
+- `js/site.js`: the phone order bar and the gallery lightbox.
+- `images/gallery/cake-N.png`: the original photos. `cake-N-hq.webp` and `cake-N-480.webp` are
+  generated from them (same pixels or smaller, never enlarged).
+- `images/social-preview-2026-11.jpg`: the 1200x630 link preview.
 
-## Local Development
-
-Simply open `index.html` in a browser, or use any local HTTP server:
+## Local development
 
 ```bash
-# Python
 python -m http.server 8000
-
-# Node.js
-npx serve .
 ```
 
-## Updating Content
+Then open `http://localhost:8000/`. (`404.html` uses `/happiness-bakery/...` paths, as on the live site.)
 
-- **Gallery images:** Replace files in `images/gallery/`. Recommended: WebP format, max 800px wide.
-- **Testimonials:** Edit the `.testimonial-card` blocks in `index.html`.
-- **Contact info:** Search for `0507842532` in `index.html` to find all phone/WhatsApp references.
+## Updating content
 
-## TODO
+- **Contact details:** search `index.html` for `0507842532` (phone and WhatsApp) and for `instagram.com`.
+  The same phone number also appears in the JSON-LD block in `<head>`.
+- **Gallery:** add the photo to `images/gallery/`, make the two WebP sizes, and copy one `<li class="shot">`
+  block in `index.html` (set `width`/`height`, `data-w`/`data-h` and the `alt` text).
+- **Testimonials:** edit the `<figure class="quote">` blocks in `index.html`.
 
-- [x] Convert gallery PNGs to WebP (2.8MB → 149KB, 95% reduction)
-- [x] Add `<picture>` elements with WebP source and PNG fallback
-- [ ] Add Google Analytics or privacy-friendly analytics (Plausible, Umami)
-- [ ] Link testimonials to actual Google Reviews page
+## Social preview
+
+`tools/social-preview/template.html` is the source of the preview image. To re-render it:
+
+```bash
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+  --screenshot=og.png tools/social-preview/template.html
+```
+
+Convert the PNG to JPEG and save it under a **new filename** (platforms cache previews by URL), then update
+`og:image`, `twitter:image` and the JSON-LD `image` in `index.html`.
