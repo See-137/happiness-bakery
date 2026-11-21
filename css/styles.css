@@ -1265,16 +1265,29 @@ html.lightbox-open {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 
     html {
         scroll-behavior: auto;
     }
 
-    .animate-on-scroll,
-    .animate-hero {
+    /* Looping decoration stops completely (a 0.01ms infinite loop still runs) */
+    .shape,
+    .scroll-dot,
+    .fab-whatsapp::before {
+        animation: none !important;
+    }
+
+    /* Same specificity as the .js rules that hide these, so content is
+       visible straight away instead of waiting for scroll */
+    .js .animate-on-scroll,
+    .js .animate-hero {
         opacity: 1;
         transform: none;
+        animation: none !important;
     }
 }
