@@ -154,10 +154,18 @@
     galleryItems.forEach(function (item) {
         var img = item.querySelector('img');
         if (img) {
-            images.push(img.currentSrc || img.src);
+            images.push(img);
             alts.push(img.alt);
         }
     });
+
+    // Resolve the file at open time: lazy images have no currentSrc until they
+    // load, and reading it at startup made the lightbox fetch the PNG fallback.
+    function bestSrc(img) {
+        if (img.currentSrc) return img.currentSrc;
+        var source = img.parentNode.querySelector('source[type="image/webp"]');
+        return source ? source.getAttribute('srcset') : img.src;
+    }
 
     function updateCounter() {
         lightboxCounter.textContent = (currentIndex + 1) + ' / ' + images.length;
@@ -165,27 +173,35 @@
 
     function openLightbox(index) {
         currentIndex = index;
-        lightboxImg.src = images[currentIndex];
+        lightboxImg.src = bestSrc(images[currentIndex]);
         lightboxImg.alt = alts[currentIndex];
         lightboxImg.style.opacity = '1';
         updateCounter();
         if (typeof lightbox.showModal === 'function') {
             lightbox.showModal();
+            // Stop the page behind the dialog from scrolling.
+            document.documentElement.classList.add('lightbox-open');
             document.querySelector('.lightbox-close').focus();
         }
     }
 
     function closeLightbox() {
-        lightbox.close();
-        lightboxImg.src = '';
+        if (lightbox.open) lightbox.close();
     }
+
+    // Runs for every way of closing (button, backdrop, Escape).
+    lightbox.addEventListener('close', function () {
+        document.documentElement.classList.remove('lightbox-open');
+        lightboxImg.removeAttribute('src');
+    });
 
     function navigate(direction) {
         currentIndex = (currentIndex + direction + images.length) % images.length;
         lightboxImg.style.opacity = '0';
-        var newSrc = images[currentIndex];
+        var newSrc = bestSrc(images[currentIndex]);
         var tempImg = new Image();
         tempImg.onload = function () {
+            if (!lightbox.open) return; // closed while the next image was loading
             lightboxImg.src = newSrc;
             lightboxImg.alt = alts[currentIndex];
             lightboxImg.style.opacity = '1';

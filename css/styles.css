@@ -10,6 +10,9 @@
     --text-secondary: #635E58;
     --accent: #8FA87E;
     --accent-hover: #7A9469;
+    /* Text-safe shade of the brand green: measured 4.59:1 or better on
+       #FFFFFF, #FDF8F4, #F7F2ED and #F4F2EB (--accent itself is 2.3-2.6:1). */
+    --accent-text: #5A754D;
     --accent-light: rgba(143, 168, 126, 0.08);
     --rose: #E8C4B8;
     --rose-light: rgba(232, 196, 184, 0.15);
@@ -83,10 +86,9 @@ a {
     text-align: center;
     font-size: 0.85rem;
     font-weight: 500;
-    color: var(--accent);
-    letter-spacing: 0.05em;
+    color: var(--accent-text);
+    letter-spacing: 0; /* tracking breaks up Hebrew letterforms */
     margin-bottom: 12px;
-    text-transform: uppercase;
 }
 
 .section-label--light {
@@ -204,7 +206,7 @@ a {
 
 .btn-outline:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     background: rgba(255,255,255,0.9);
     transform: translateY(-3px);
 }
@@ -232,7 +234,7 @@ a {
     top: -100%;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--accent);
+    background: var(--accent-text);
     color: #fff;
     padding: 12px 24px;
     border-radius: var(--radius-full);
@@ -275,7 +277,18 @@ a {
     justify-content: space-between;
 }
 
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
 .nav-logo img {
+    /* explicit size: the source file is 213x192, and height:auto drew an oval */
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
     transition: transform var(--transition);
@@ -316,7 +329,7 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .nav-links a:hover::after,
@@ -338,6 +351,7 @@ a {
 }
 
 .nav-links .nav-cta-link:hover {
+    color: #fff; /* the generic link hover colour made this green on green */
     background: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(143, 168, 126, 0.3);
@@ -353,6 +367,10 @@ a {
     cursor: pointer;
     padding: 8px;
     z-index: 1001;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 .nav-toggle span {
@@ -491,9 +509,9 @@ a {
     padding: 8px 22px;
     font-size: 0.82rem;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--accent-text);
     margin-bottom: 28px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0;
 }
 
 .hero-badge span {
@@ -502,6 +520,9 @@ a {
 }
 
 .hero-logo {
+    /* explicit size: the source file is 213x192, and height:auto drew an oval */
+    width: 170px;
+    height: 170px;
     border-radius: 50%;
     margin: 0 auto 36px;
     box-shadow: var(--shadow-lg), var(--shadow-glow);
@@ -535,7 +556,6 @@ a {
 
 .hero-location {
     font-size: 0.88em;
-    opacity: 0.7;
 }
 
 .hero-cta {
@@ -632,7 +652,7 @@ a {
     align-items: center;
     justify-content: center;
     margin: 0 auto 22px;
-    color: var(--accent);
+    color: var(--accent-text);
     transition: transform var(--transition);
 }
 
@@ -683,9 +703,8 @@ a {
     grid-row: span 2;
 }
 
-.gallery-item--wide {
-    grid-column: span 2;
-}
+/* .gallery-item--wide intentionally spans one column: with five photos a
+   two-column tile left an empty cell in both the 3- and 2-column grids. */
 
 .gallery-item:hover {
     transform: translateY(-4px) scale(1.01);
@@ -697,7 +716,7 @@ a {
     transform: translateY(-4px) scale(1.01);
     box-shadow: var(--shadow-hover);
     z-index: 2;
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 4px;
 }
 
@@ -737,7 +756,7 @@ a {
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
 }
 
 .gallery-cta {
@@ -745,7 +764,7 @@ a {
     align-items: center;
     gap: 8px;
     justify-content: center;
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 1rem;
     transition: all var(--transition);
@@ -757,7 +776,7 @@ a {
 }
 
 .gallery-cta:hover {
-    color: var(--accent-hover);
+    color: var(--accent-text);
     background: rgba(143, 168, 126, 0.15);
     transform: translateX(-4px);
 }
@@ -797,6 +816,11 @@ a {
 
 .lightbox::backdrop {
     background: transparent;
+}
+
+/* Scroll lock while the lightbox is open (class set in main.js) */
+html.lightbox-open {
+    overflow: hidden;
 }
 
 .lightbox-img {
@@ -966,16 +990,16 @@ a {
 }
 
 .contact-info {
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.65);
     font-size: 0.92rem;
     line-height: 2;
     padding-bottom: 48px;
 }
 
 .contact-phone-link {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.85);
     transition: color var(--transition-fast);
-    border-bottom: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.4);
     padding-bottom: 1px;
 }
 
@@ -997,19 +1021,23 @@ a {
 }
 
 .footer-bottom p {
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
     font-size: 0.82rem;
 }
 
 .footer-socials {
     display: flex;
-    gap: 16px;
+    gap: 4px;
 }
 
 .footer-socials a {
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
     transition: color var(--transition-fast), transform var(--transition-fast);
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
 }
 
 .footer-socials a:hover {
@@ -1036,11 +1064,15 @@ a {
     z-index: 900;
     transition: all var(--transition);
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transform: translateY(20px) scale(0.8);
 }
 
 .fab-whatsapp.visible {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0) scale(1);
 }
 
@@ -1099,16 +1131,22 @@ a {
         gap: 24px;
         box-shadow: var(--shadow-lg);
         transform: translateX(100%);
-        transition: transform var(--transition);
+        visibility: hidden;
+        /* hide only after the slide-out has finished */
+        transition: transform var(--transition), visibility 0s linear 0.35s;
         z-index: 999;
     }
 
     .nav-links.open {
         transform: translateX(0);
+        visibility: visible;
+        /* show at once, so the script can move focus into the menu */
+        transition: transform var(--transition), visibility 0s;
     }
 
     .nav-links a {
         font-size: 1.1rem;
+        padding: 10px 0;
     }
 
     .nav-cta-link {
@@ -1130,10 +1168,6 @@ a {
 
     .gallery-item--tall {
         grid-row: span 2;
-    }
-
-    .gallery-item--wide {
-        grid-column: span 2;
     }
 
     .testimonials-grid {
@@ -1199,10 +1233,6 @@ a {
         grid-row: span 2;
     }
 
-    .gallery-item--wide {
-        grid-column: span 2;
-    }
-
     .testimonials-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1216,8 +1246,14 @@ a {
 
 /* --- Focus styles for accessibility --- */
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 4px;
+}
+
+/* On the dark footer and the lightbox the green ring is too faint */
+.contact :focus-visible,
+.lightbox :focus-visible {
+    outline-color: #fff;
 }
 
 .btn:focus-visible {
@@ -1228,16 +1264,29 @@ a {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 
     html {
         scroll-behavior: auto;
     }
 
-    .animate-on-scroll,
-    .animate-hero {
+    /* Looping decoration stops completely (a 0.01ms infinite loop still runs) */
+    .shape,
+    .scroll-dot,
+    .fab-whatsapp::before {
+        animation: none !important;
+    }
+
+    /* Same specificity as the .js rules that hide these, so content is
+       visible straight away instead of waiting for scroll */
+    .js .animate-on-scroll,
+    .js .animate-hero {
         opacity: 1;
         transform: none;
+        animation: none !important;
     }
 }
