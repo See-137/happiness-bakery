@@ -23,7 +23,7 @@
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
     <!-- Preload LCP image -->
-    <link rel="preload" as="image" href="images/logo.jpg">
+    <link rel="preload" as="image" href="images/logo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -90,7 +90,7 @@
             <div class="hero-badge animate-hero" style="--delay: 0s">
                 <span aria-hidden="true">&#10022;</span> אפייה בעבודת יד <span aria-hidden="true">&#10022;</span>
             </div>
-            <img src="images/logo.jpg" alt="Happiness - עוגות בנטו" class="hero-logo animate-hero" style="--delay: 0.1s" width="170" height="170">
+            <img src="images/logo.jpg" alt="Happiness - עוגות בנטו" class="hero-logo animate-hero" style="--delay: 0.1s" width="170" height="170" fetchpriority="high">
             <h1 class="hero-title animate-hero" style="--delay: 0.25s">
                 עוגות בנטו מעוצבות
                 <span class="title-accent">בהתאמה אישית</span>
