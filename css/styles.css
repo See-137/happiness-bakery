@@ -287,6 +287,9 @@ a {
 }
 
 .nav-logo img {
+    /* explicit size: the source file is 213x192, and height:auto drew an oval */
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
     transition: transform var(--transition);
@@ -518,6 +521,9 @@ a {
 }
 
 .hero-logo {
+    /* explicit size: the source file is 213x192, and height:auto drew an oval */
+    width: 170px;
+    height: 170px;
     border-radius: 50%;
     margin: 0 auto 36px;
     box-shadow: var(--shadow-lg), var(--shadow-glow);
@@ -698,9 +704,8 @@ a {
     grid-row: span 2;
 }
 
-.gallery-item--wide {
-    grid-column: span 2;
-}
+/* .gallery-item--wide intentionally spans one column: with five photos a
+   two-column tile left an empty cell in both the 3- and 2-column grids. */
 
 .gallery-item:hover {
     transform: translateY(-4px) scale(1.01);
@@ -1163,10 +1168,6 @@ html.lightbox-open {
         grid-row: span 2;
     }
 
-    .gallery-item--wide {
-        grid-column: span 2;
-    }
-
     .testimonials-grid {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -1228,10 +1229,6 @@ html.lightbox-open {
 
     .gallery-item--tall {
         grid-row: span 2;
-    }
-
-    .gallery-item--wide {
-        grid-column: span 2;
     }
 
     .testimonials-grid {
