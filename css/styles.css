@@ -275,6 +275,14 @@ a {
     justify-content: space-between;
 }
 
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
 .nav-logo img {
     border-radius: 50%;
     object-fit: cover;
@@ -353,6 +361,10 @@ a {
     cursor: pointer;
     padding: 8px;
     z-index: 1001;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 .nav-toggle span {
@@ -1008,13 +1020,17 @@ html.lightbox-open {
 
 .footer-socials {
     display: flex;
-    gap: 16px;
+    gap: 4px;
 }
 
 .footer-socials a {
     color: rgba(255,255,255,0.3);
     transition: color var(--transition-fast), transform var(--transition-fast);
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
 }
 
 .footer-socials a:hover {
@@ -1041,11 +1057,15 @@ html.lightbox-open {
     z-index: 900;
     transition: all var(--transition);
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transform: translateY(20px) scale(0.8);
 }
 
 .fab-whatsapp.visible {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0) scale(1);
 }
 
@@ -1104,16 +1124,19 @@ html.lightbox-open {
         gap: 24px;
         box-shadow: var(--shadow-lg);
         transform: translateX(100%);
-        transition: transform var(--transition);
+        visibility: hidden;
+        transition: transform var(--transition), visibility var(--transition);
         z-index: 999;
     }
 
     .nav-links.open {
         transform: translateX(0);
+        visibility: visible;
     }
 
     .nav-links a {
         font-size: 1.1rem;
+        padding: 10px 0;
     }
 
     .nav-cta-link {
