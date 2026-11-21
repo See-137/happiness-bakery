@@ -1132,13 +1132,16 @@ html.lightbox-open {
         box-shadow: var(--shadow-lg);
         transform: translateX(100%);
         visibility: hidden;
-        transition: transform var(--transition), visibility var(--transition);
+        /* hide only after the slide-out has finished */
+        transition: transform var(--transition), visibility 0s linear 0.35s;
         z-index: 999;
     }
 
     .nav-links.open {
         transform: translateX(0);
         visibility: visible;
+        /* show at once, so the script can move focus into the menu */
+        transition: transform var(--transition), visibility 0s;
     }
 
     .nav-links a {
