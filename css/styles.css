@@ -10,6 +10,9 @@
     --text-secondary: #635E58;
     --accent: #8FA87E;
     --accent-hover: #7A9469;
+    /* Text-safe shade of the brand green: measured 4.59:1 or better on
+       #FFFFFF, #FDF8F4, #F7F2ED and #F4F2EB (--accent itself is 2.3-2.6:1). */
+    --accent-text: #5A754D;
     --accent-light: rgba(143, 168, 126, 0.08);
     --rose: #E8C4B8;
     --rose-light: rgba(232, 196, 184, 0.15);
@@ -83,7 +86,7 @@ a {
     text-align: center;
     font-size: 0.85rem;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--accent-text);
     letter-spacing: 0.05em;
     margin-bottom: 12px;
     text-transform: uppercase;
@@ -204,7 +207,7 @@ a {
 
 .btn-outline:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     background: rgba(255,255,255,0.9);
     transform: translateY(-3px);
 }
@@ -232,7 +235,7 @@ a {
     top: -100%;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--accent);
+    background: var(--accent-text);
     color: #fff;
     padding: 12px 24px;
     border-radius: var(--radius-full);
@@ -324,7 +327,7 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .nav-links a:hover::after,
@@ -346,6 +349,7 @@ a {
 }
 
 .nav-links .nav-cta-link:hover {
+    color: #fff; /* the generic link hover colour made this green on green */
     background: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(143, 168, 126, 0.3);
@@ -503,7 +507,7 @@ a {
     padding: 8px 22px;
     font-size: 0.82rem;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--accent-text);
     margin-bottom: 28px;
     letter-spacing: 0.03em;
 }
@@ -547,7 +551,6 @@ a {
 
 .hero-location {
     font-size: 0.88em;
-    opacity: 0.7;
 }
 
 .hero-cta {
@@ -644,7 +647,7 @@ a {
     align-items: center;
     justify-content: center;
     margin: 0 auto 22px;
-    color: var(--accent);
+    color: var(--accent-text);
     transition: transform var(--transition);
 }
 
@@ -709,7 +712,7 @@ a {
     transform: translateY(-4px) scale(1.01);
     box-shadow: var(--shadow-hover);
     z-index: 2;
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 4px;
 }
 
@@ -757,7 +760,7 @@ a {
     align-items: center;
     gap: 8px;
     justify-content: center;
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 1rem;
     transition: all var(--transition);
@@ -769,7 +772,7 @@ a {
 }
 
 .gallery-cta:hover {
-    color: var(--accent-hover);
+    color: var(--accent-text);
     background: rgba(143, 168, 126, 0.15);
     transform: translateX(-4px);
 }
@@ -983,16 +986,16 @@ html.lightbox-open {
 }
 
 .contact-info {
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.65);
     font-size: 0.92rem;
     line-height: 2;
     padding-bottom: 48px;
 }
 
 .contact-phone-link {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.85);
     transition: color var(--transition-fast);
-    border-bottom: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.4);
     padding-bottom: 1px;
 }
 
@@ -1014,7 +1017,7 @@ html.lightbox-open {
 }
 
 .footer-bottom p {
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
     font-size: 0.82rem;
 }
 
@@ -1024,7 +1027,7 @@ html.lightbox-open {
 }
 
 .footer-socials a {
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
     transition: color var(--transition-fast), transform var(--transition-fast);
     display: flex;
     align-items: center;
@@ -1244,8 +1247,14 @@ html.lightbox-open {
 
 /* --- Focus styles for accessibility --- */
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 4px;
+}
+
+/* On the dark footer and the lightbox the green ring is too faint */
+.contact :focus-visible,
+.lightbox :focus-visible {
+    outline-color: #fff;
 }
 
 .btn:focus-visible {
