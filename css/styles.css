@@ -87,9 +87,8 @@ a {
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--accent-text);
-    letter-spacing: 0.05em;
+    letter-spacing: 0; /* tracking breaks up Hebrew letterforms */
     margin-bottom: 12px;
-    text-transform: uppercase;
 }
 
 .section-label--light {
@@ -512,7 +511,7 @@ a {
     font-weight: 500;
     color: var(--accent-text);
     margin-bottom: 28px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0;
 }
 
 .hero-badge span {
@@ -757,7 +756,7 @@ a {
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
 }
 
 .gallery-cta {
