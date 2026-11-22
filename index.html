@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- connect-src names one file only: Lighthouse reads the origin's robots.txt through the page, and 'none' made that audit fail.
          The site's own code makes no network requests. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; manifest-src 'self'; connect-src https://see-137.github.io/robots.txt; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; manifest-src 'self'; connect-src https://happiness-bakery-ayo.pages.dev/robots.txt; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
     <title>Happiness | עוגות בנטו מעוצבות</title>
     <meta name="description" content="עוגות בנטו מעוצבות בהתאמה אישית לאירועים מיוחדים. באר שבע והסביבה, איסוף בלבד.">
     <meta name="theme-color" content="#FBF5EC">
@@ -13,21 +13,21 @@
 
     <meta property="og:title" content="Happiness | עוגות בנטו מעוצבות">
     <meta property="og:description" content="עוגות בנטו מעוצבות בהתאמה אישית לאירועים מיוחדים. באר שבע והסביבה, איסוף בלבד.">
-    <meta property="og:image" content="https://see-137.github.io/happiness-bakery/images/social-preview-2026-11.jpg">
+    <meta property="og:image" content="https://happiness-bakery-ayo.pages.dev/images/social-preview-2026-11.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="עוגה קלאסית עם דובדבנים">
-    <meta property="og:url" content="https://see-137.github.io/happiness-bakery/">
+    <meta property="og:url" content="https://happiness-bakery-ayo.pages.dev/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="he_IL">
     <meta property="og:site_name" content="Happiness">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Happiness | עוגות בנטו מעוצבות">
     <meta name="twitter:description" content="עוגות בנטו מעוצבות בהתאמה אישית לאירועים מיוחדים. באר שבע והסביבה, איסוף בלבד.">
-    <meta name="twitter:image" content="https://see-137.github.io/happiness-bakery/images/social-preview-2026-11.jpg">
+    <meta name="twitter:image" content="https://happiness-bakery-ayo.pages.dev/images/social-preview-2026-11.jpg">
 
-    <link rel="canonical" href="https://see-137.github.io/happiness-bakery/">
-    <link rel="alternate" hreflang="he" href="https://see-137.github.io/happiness-bakery/">
+    <link rel="canonical" href="https://happiness-bakery-ayo.pages.dev/">
+    <link rel="alternate" hreflang="he" href="https://happiness-bakery-ayo.pages.dev/">
     <link rel="icon" href="images/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
@@ -54,11 +54,11 @@
       "areaServed": "באר שבע והסביבה",
       "telephone": "+972-50-784-2532",
       "image": [
-        "https://see-137.github.io/happiness-bakery/images/social-preview-2026-11.jpg",
-        "https://see-137.github.io/happiness-bakery/images/gallery/cake-3.png"
+        "https://happiness-bakery-ayo.pages.dev/images/social-preview-2026-11.jpg",
+        "https://happiness-bakery-ayo.pages.dev/images/gallery/cake-3.png"
       ],
-      "logo": "https://see-137.github.io/happiness-bakery/images/logo.jpg",
-      "url": "https://see-137.github.io/happiness-bakery/",
+      "logo": "https://happiness-bakery-ayo.pages.dev/images/logo.jpg",
+      "url": "https://happiness-bakery-ayo.pages.dev/",
       "priceRange": "$$",
       "sameAs": [
         "https://www.instagram.com/happ_iness_by_inessa_hanukayev/"
@@ -67,6 +67,7 @@
     </script>
 </head>
 <body id="top">
+    <div class="progress" aria-hidden="true"></div>
     <a href="#main" class="skip">דלג לתוכן</a>
 
     <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -130,7 +131,7 @@
                 </p>
             </div>
             <div class="hero__media">
-                <div class="hero__frame">
+                <div class="hero__frame tilt">
                     <img class="hero__img" src="images/gallery/cake-3-hq.webp"
                          srcset="images/gallery/cake-3-480.webp 480w, images/gallery/cake-3-hq.webp 725w"
                          sizes="(min-width: 900px) 520px, calc(100vw - 32px)"
@@ -143,7 +144,7 @@
             </div>
         </section>
 
-        <section class="about band" id="about" aria-labelledby="about-title">
+        <section class="about edge" id="about" aria-labelledby="about-title">
             <div class="wrap about__grid">
                 <div class="about__head">
                     <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-cherry"/></svg><span>מי אנחנו</span></p>
@@ -167,65 +168,84 @@
             </div>
         </section>
 
-        <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <section class="gallery edge" id="gallery" aria-labelledby="gallery-title">
             <div class="wrap">
                 <div class="head">
-                    <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-cherry"/></svg><span>גלריה</span></p>
+                    <p class="eyebrow eyebrow--light"><svg class="ico" aria-hidden="true"><use href="#i-cherry"/></svg><span>גלריה</span></p>
                     <h2 class="title" id="gallery-title">העוגות שלנו</h2>
                     <p class="head__sub">כל עוגה היא יצירה ייחודית — הנה כמה מהעבודות האחרונות שלנו</p>
                 </div>
-                <ul class="shots" id="shots">
-                    <li class="shot shot--tall">
-                        <a class="shot__link" href="images/gallery/cake-1.png" data-full="images/gallery/cake-1-hq.webp" data-w="697" data-h="947" aria-haspopup="dialog">
-                            <span class="shot__frame">
-                                <img src="images/gallery/cake-1-hq.webp" srcset="images/gallery/cake-1-480.webp 480w, images/gallery/cake-1-hq.webp 697w"
-                                     sizes="(min-width: 900px) 460px, calc(100vw - 32px)"
-                                     width="697" height="947" loading="lazy" decoding="async" alt="עוגת בנטו פרחונית עם ורדים וסרטים">
-                            </span>
-                            <span class="shot__cap">עוגה פרחונית</span>
-                        </a>
-                    </li>
-                    <li class="shot">
-                        <a class="shot__link" href="images/gallery/cake-2.png" data-full="images/gallery/cake-2-hq.webp" data-w="727" data-h="738" aria-haspopup="dialog">
-                            <span class="shot__frame">
-                                <img src="images/gallery/cake-2-hq.webp" srcset="images/gallery/cake-2-480.webp 480w, images/gallery/cake-2-hq.webp 727w"
-                                     sizes="(min-width: 900px) 320px, calc(50vw - 22px)"
-                                     width="727" height="738" loading="lazy" decoding="async" alt="עוגת בנטו אלגנטית בשחור">
-                            </span>
-                            <span class="shot__cap">אלגנט שחור</span>
-                        </a>
-                    </li>
-                    <li class="shot">
-                        <a class="shot__link" href="images/gallery/cake-3.png" data-full="images/gallery/cake-3-hq.webp" data-w="725" data-h="721" aria-haspopup="dialog">
-                            <span class="shot__frame">
-                                <img src="images/gallery/cake-3-hq.webp" srcset="images/gallery/cake-3-480.webp 480w, images/gallery/cake-3-hq.webp 725w"
-                                     sizes="(min-width: 900px) 320px, calc(50vw - 22px)"
-                                     width="725" height="721" loading="lazy" decoding="async" alt="עוגה קלאסית עם דובדבנים">
-                            </span>
-                            <span class="shot__cap">קלאסיקה</span>
-                        </a>
-                    </li>
-                    <li class="shot">
-                        <a class="shot__link" href="images/gallery/cake-4.png" data-full="images/gallery/cake-4-hq.webp" data-w="650" data-h="697" aria-haspopup="dialog">
-                            <span class="shot__frame">
-                                <img src="images/gallery/cake-4-hq.webp" srcset="images/gallery/cake-4-480.webp 480w, images/gallery/cake-4-hq.webp 650w"
-                                     sizes="(min-width: 900px) 320px, calc(50vw - 22px)"
-                                     width="650" height="697" loading="lazy" decoding="async" alt="עוגת בנטו עם עלים ירוקים">
-                            </span>
-                            <span class="shot__cap">עיצוב עלים</span>
-                        </a>
-                    </li>
-                    <li class="shot">
-                        <a class="shot__link" href="images/gallery/cake-5.png" data-full="images/gallery/cake-5-hq.webp" data-w="726" data-h="831" aria-haspopup="dialog">
-                            <span class="shot__frame">
-                                <img src="images/gallery/cake-5-hq.webp" srcset="images/gallery/cake-5-480.webp 480w, images/gallery/cake-5-hq.webp 726w"
-                                     sizes="(min-width: 900px) 320px, calc(50vw - 22px)"
-                                     width="726" height="831" loading="lazy" decoding="async" alt="עוגת יום הולדת ספיידרמן">
-                            </span>
-                            <span class="shot__cap">יום הולדת</span>
-                        </a>
-                    </li>
-                </ul>
+            </div>
+            <!-- The display case: with motion allowed, .vit is a tall scroll track and .vit__stage pins inside it while the
+                 five photos turn past (js/site.js adds html.vitrine). Without it this is a plain photo grid. -->
+            <div class="vit" id="vit">
+                <div class="vit__stage">
+                    <div class="wrap vit__in" id="vitIn">
+                        <ul class="shots" id="shots">
+                            <li class="shot">
+                                <a class="shot__link" href="images/gallery/cake-1.png" data-full="images/gallery/cake-1-hq.webp" data-w="697" data-h="947" aria-haspopup="dialog">
+                                    <span class="shot__frame">
+                                        <img src="images/gallery/cake-1-hq.webp" srcset="images/gallery/cake-1-480.webp 480w, images/gallery/cake-1-hq.webp 697w"
+                                             sizes="(min-width: 900px) 560px, 82vw"
+                                             width="697" height="947" loading="lazy" decoding="async" draggable="false" alt="עוגת בנטו פרחונית עם ורדים וסרטים">
+                                    </span>
+                                    <span class="shot__cap">עוגה פרחונית</span>
+                                </a>
+                            </li>
+                            <li class="shot">
+                                <a class="shot__link" href="images/gallery/cake-2.png" data-full="images/gallery/cake-2-hq.webp" data-w="727" data-h="738" aria-haspopup="dialog">
+                                    <span class="shot__frame">
+                                        <img src="images/gallery/cake-2-hq.webp" srcset="images/gallery/cake-2-480.webp 480w, images/gallery/cake-2-hq.webp 727w"
+                                             sizes="(min-width: 900px) 560px, 82vw"
+                                             width="727" height="738" loading="lazy" decoding="async" draggable="false" alt="עוגת בנטו אלגנטית בשחור">
+                                    </span>
+                                    <span class="shot__cap">אלגנט שחור</span>
+                                </a>
+                            </li>
+                            <li class="shot">
+                                <a class="shot__link" href="images/gallery/cake-3.png" data-full="images/gallery/cake-3-hq.webp" data-w="725" data-h="721" aria-haspopup="dialog">
+                                    <span class="shot__frame">
+                                        <img src="images/gallery/cake-3-hq.webp" srcset="images/gallery/cake-3-480.webp 480w, images/gallery/cake-3-hq.webp 725w"
+                                             sizes="(min-width: 900px) 560px, 82vw"
+                                             width="725" height="721" loading="lazy" decoding="async" draggable="false" alt="עוגה קלאסית עם דובדבנים">
+                                    </span>
+                                    <span class="shot__cap">קלאסיקה</span>
+                                </a>
+                            </li>
+                            <li class="shot">
+                                <a class="shot__link" href="images/gallery/cake-4.png" data-full="images/gallery/cake-4-hq.webp" data-w="650" data-h="697" aria-haspopup="dialog">
+                                    <span class="shot__frame">
+                                        <img src="images/gallery/cake-4-hq.webp" srcset="images/gallery/cake-4-480.webp 480w, images/gallery/cake-4-hq.webp 650w"
+                                             sizes="(min-width: 900px) 560px, 82vw"
+                                             width="650" height="697" loading="lazy" decoding="async" draggable="false" alt="עוגת בנטו עם עלים ירוקים">
+                                    </span>
+                                    <span class="shot__cap">עיצוב עלים</span>
+                                </a>
+                            </li>
+                            <li class="shot">
+                                <a class="shot__link" href="images/gallery/cake-5.png" data-full="images/gallery/cake-5-hq.webp" data-w="726" data-h="831" aria-haspopup="dialog">
+                                    <span class="shot__frame">
+                                        <img src="images/gallery/cake-5-hq.webp" srcset="images/gallery/cake-5-480.webp 480w, images/gallery/cake-5-hq.webp 726w"
+                                             sizes="(min-width: 900px) 560px, 82vw"
+                                             width="726" height="831" loading="lazy" decoding="async" draggable="false" alt="עוגת יום הולדת ספיידרמן">
+                                    </span>
+                                    <span class="shot__cap">יום הולדת</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <p class="vh" id="vitSay" role="status"></p>
+                        <div class="vit__ctl">
+                            <button class="rbtn vit__prev" id="vitPrev" type="button" aria-label="העוגה הקודמת"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                            <div class="vit__meter">
+                                <p class="vit__count" aria-hidden="true"><span id="vitNow">1</span><span class="vit__ticks"><i></i><i></i><i></i><i></i><i></i></span><span>5</span></p>
+                                <p class="vit__hint">גללו או החליקו לעוגה הבאה</p>
+                            </div>
+                            <button class="rbtn vit__next" id="vitNext" type="button" aria-label="העוגה הבאה"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrap">
                 <a class="more" href="https://www.instagram.com/happ_iness_by_inessa_hanukayev/" target="_blank" rel="noopener noreferrer">
                     <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>
                     <span>עוד עוגות באינסטגרם שלנו</span><span class="vh"> (נפתח בלשונית חדשה)</span>
@@ -234,7 +254,7 @@
             </div>
         </section>
 
-        <section class="voices" id="testimonials" aria-labelledby="voices-title">
+        <section class="voices edge" id="testimonials" aria-labelledby="voices-title">
             <div class="wrap">
                 <div class="head">
                     <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-cherry"/></svg><span>המלצות</span></p>
@@ -267,7 +287,7 @@
         </section>
     </main>
 
-    <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <footer class="contact edge" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact__grid">
             <div class="contact__say">
                 <p class="eyebrow eyebrow--light"><svg class="ico" aria-hidden="true"><use href="#i-cherry"/></svg><span>בואו נדבר</span></p>
@@ -326,6 +346,12 @@
             <button class="lb__btn lb__prev" id="lbPrev" type="button" aria-label="הקודם"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <img class="lb__img" id="lbImg" alt="" width="697" height="947" decoding="async">
             <button class="lb__btn lb__next" id="lbNext" type="button" aria-label="הבא"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="lb__foot">
+            <a class="btn btn--primary lb__order" href="https://wa.me/972507842532?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%A2%D7%95%D7%92%D7%94" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+                <span>להזמנה בוואטסאפ</span><span class="vh"> (נפתח בלשונית חדשה)</span>
+            </a>
         </div>
     </dialog>
 </body>
