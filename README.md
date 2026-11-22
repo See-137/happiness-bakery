@@ -7,11 +7,11 @@ Live site: [https://happiness-bakery-ayo.pages.dev/](https://happiness-bakery-ay
 ## Tech stack
 
 - Plain HTML, CSS and JavaScript. No framework, no build step.
-- Deployed by GitHub Pages straight from the `master` branch root (no Actions workflow).
+- Hosted on Cloudflare Pages (project `happiness-bakery`, direct upload). GitHub Pages is switched off for this repo (2026-11-22), so a push to `master` deploys nothing by itself: copy the site files (`index.html`, `404.html`, `manifest.json`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `fonts/`, `images/`) into a clean folder and run `npx wrangler pages deploy <folder> --project-name happiness-bakery --branch main`.
 - Self-hosted fonts in `fonts/` (SIL Open Font License, licence texts alongside):
   Frank Ruhl Libre (headings) and Assistant (body), subset to Hebrew + basic Latin.
 - No tracking, no cookies, no third-party requests. A strict `Content-Security-Policy` meta tag
-  (`default-src 'none'`, `connect-src 'none'`, `form-action 'none'`) allows only this site's own files,
+  (`default-src 'none'`, `form-action 'none'`, and a `connect-src` limited to the site's own `robots.txt` so Lighthouse's SEO audit can read it) allows only this site's own files,
   so there are no inline scripts or `style` attributes.
 
 ## Files
@@ -42,7 +42,7 @@ Live site: [https://happiness-bakery-ayo.pages.dev/](https://happiness-bakery-ay
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/`. (`404.html` uses `/happiness-bakery/...` paths, as on the live site.)
+Then open `http://localhost:8000/`. (`404.html` uses root paths, as on the live site, so open it through a server, not as a file.)
 
 ## Updating content
 
