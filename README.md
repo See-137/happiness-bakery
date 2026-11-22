@@ -18,10 +18,23 @@ Live site: [https://see-137.github.io/happiness-bakery/](https://see-137.github.
 
 - `index.html`, `404.html`: the pages (Hebrew, right-to-left).
 - `css/site.css`: design tokens (colours with measured contrast in the header comment), layout, motion.
-- `js/site.js`: the phone order bar and the gallery lightbox.
+- `js/site.js`: the phone order bar, the gallery display case, pointer tilt and the lightbox. No libraries.
 - `images/gallery/cake-N.png`: the original photos. `cake-N-hq.webp` and `cake-N-480.webp` are
   generated from them (same pixels or smaller, never enlarged).
 - `images/social-preview-2026-11.jpg`: the 1200x630 link preview.
+
+## Motion
+
+- **Display case (gallery):** with motion allowed, `.vit` is a tall scroll track and `.vit__stage` pins inside it
+  while the five photos turn past in CSS 3D. One number drives it: `--p` (0 to 4, the photo in front), animated by
+  a CSS scroll timeline (`animation-timeline`) where the browser has one, written by `js/site.js` on scroll where
+  it does not. Buttons, swipes and keyboard focus all scroll the page to a photo's position; the page's own
+  scrolling is never intercepted. Each photo rests flat, uncropped and at its natural proportions.
+- **Elsewhere:** scroll-driven reveals (transform and clip only, text never fades), a reading-progress hairline,
+  piped edges that slide as they pass, a photo that leans toward the pointer, and a lightbox that grows out of
+  the tapped photo (View Transitions API).
+- **Still layout:** under `prefers-reduced-motion`, without JavaScript, or on a screen under 540px high, the
+  gallery is a plain photo grid and nothing animates.
 
 ## Local development
 
