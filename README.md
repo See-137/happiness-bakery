@@ -2,7 +2,7 @@
 
 A single-page website for **Happiness**, a custom bento cake bakery based in Beer Sheva, Israel.
 
-Live site: [https://see-137.github.io/happiness-bakery/](https://see-137.github.io/happiness-bakery/)
+Live site: [https://happiness-bakery-ayo.pages.dev/](https://happiness-bakery-ayo.pages.dev/)
 
 ## Tech stack
 
