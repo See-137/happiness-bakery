@@ -3,44 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <title>Social preview template (1200x630)</title>
-<!-- Source of images/social-preview-2026-11.jpg. Render: see README.md "Social preview".
-     Every word here is copied from index.html; the logo and photo are shown at or below their real pixel size. -->
+<!-- Source of images/social-preview-2026-11b.jpg. Render: see README.md "Social preview".
+     Every word here is copied from index.html; the photo is shown at or below its real pixel size. -->
 <style>
 @font-face { font-family: "Frank Ruhl Libre"; src: url("../../fonts/frank-ruhl-libre-500-900.woff2") format("woff2"); font-weight: 500 900; }
 @font-face { font-family: "Assistant"; src: url("../../fonts/assistant-400-700.woff2") format("woff2"); font-weight: 400 700; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { background: #FBF5EC; color: #2B1B17; font-family: "Assistant", sans-serif; display: flex; }
-.text { flex: 1; padding: 54px 60px 0 40px; display: flex; flex-direction: column; }
-.brand { display: flex; align-items: center; gap: 18px; }
-.brand img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; }
-.brand span { font-family: "Frank Ruhl Libre", serif; font-weight: 700; font-size: 46px; }
-h1 { margin-top: 46px; font-family: "Frank Ruhl Libre", serif; font-weight: 800; font-size: 68px; line-height: 1.08; white-space: nowrap; }
+body { background: radial-gradient(60% 80% at 24% 50%, #F6DCE2, transparent 75%), #FBF6F1; color: #3E2433; font-family: "Assistant", sans-serif; display: flex; align-items: stretch; }
+.text { flex: 1; padding: 56px 64px 52px 24px; display: flex; flex-direction: column; }
+.logo { width: 372px; height: auto; align-self: flex-start; }
+h1 { margin-top: 54px; font-family: "Frank Ruhl Libre", serif; font-weight: 700; font-size: 86px; line-height: 1.04; white-space: nowrap; }
 h1 span { display: block; }
-h1 .accent { color: #A8142B; }
-.sub { margin-top: 22px; font-size: 31px; color: #5E4A42; white-space: nowrap; }
-.place { margin-top: auto; margin-bottom: 52px; font-size: 30px; font-weight: 700; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-.place i { width: 34px; height: 3px; background: #A8142B; }
-.photo { position: relative; width: 600px; height: 630px; flex: none; }
-.photo .img { width: 100%; height: 100%; overflow: hidden;
-  -webkit-mask: radial-gradient(circle closest-side, #000 96%, transparent) right 0 top 15px / 30px 30px repeat-y, linear-gradient(#000 0 0) 0 0 / calc(100% - 15px) 100% no-repeat;
-          mask: radial-gradient(circle closest-side, #000 96%, transparent) right 0 top 15px / 30px 30px repeat-y, linear-gradient(#000 0 0) 0 0 / calc(100% - 15px) 100% no-repeat; }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 0; }
-.seal { position: absolute; right: -58px; bottom: 34px; width: 168px; height: 168px; display: grid; place-items: center; color: #A8142B; transform: rotate(9deg); }
-.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.seal span { position: relative; color: #FBF5EC; font-family: "Frank Ruhl Libre", serif; font-weight: 700; font-size: 27px; line-height: 1.12; text-align: center; }
+h1 .accent { color: #9C4F6E; }
+.sub { margin-top: 20px; font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 34px; white-space: nowrap; }
+.place { margin-top: auto; font-size: 28px; font-weight: 700; color: #6E5662; white-space: nowrap; }
+.photo { width: 452px; flex: none; padding: 46px 0 0 56px; display: flex; align-items: flex-end; }
+.arch { width: 396px; height: 584px; overflow: hidden; border-radius: 999px 999px 0 0; background: #F3E3E5; box-shadow: 0 30px 60px -30px rgba(62, 36, 51, .5); }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
 </style>
 </head>
 <body>
 <div class="text">
-  <div class="brand"><img src="../../images/logo.jpg" alt=""><span lang="en" dir="ltr">Happiness</span></div>
-  <h1><span>עוגות בנטו מעוצבות</span><span class="accent">בהתאמה אישית</span></h1>
-  <p class="sub">עיצובים עדינים ויצירתיים לכל אירוע מיוחד</p>
-  <p class="place"><i></i>באר שבע והסביבה · איסוף בלבד</p>
+  <img class="logo" src="../../images/brand/lockup.svg" alt="">
+  <h1><span>עוגות בנטו</span><span class="accent">בעיצוב אישי.</span></h1>
+  <p class="sub">אתם מדמיינים. אנחנו מגשימים.</p>
+  <p class="place">באר שבע והסביבה · איסוף בלבד</p>
 </div>
-<div class="photo">
-  <div class="img"><img src="../../images/gallery/cake-3.png" alt=""></div>
-  <div class="seal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="currentColor"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 18.064"/></svg><span>אפייה<br>בעבודת יד</span></div>
-</div>
+<div class="photo"><div class="arch"><img src="../../images/gallery/cake-3.png" alt=""></div></div>
 </body>
 </html>
