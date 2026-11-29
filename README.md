@@ -7,34 +7,47 @@ Live site: [https://happiness-bakery-ayo.pages.dev/](https://happiness-bakery-ay
 ## Tech stack
 
 - Plain HTML, CSS and JavaScript. No framework, no build step.
-- Hosted on Cloudflare Pages (project `happiness-bakery`, direct upload). GitHub Pages is switched off for this repo (2026-11-22), so a push to `master` deploys nothing by itself: copy the site files (`index.html`, `404.html`, `manifest.json`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `fonts/`, `images/`) into a clean folder and run `npx wrangler pages deploy <folder> --project-name happiness-bakery --branch main`.
+- Hosted on Cloudflare Pages (project `happiness-bakery`, direct upload). GitHub Pages is switched off for this repo (2026-11-22), so a push to `master` deploys nothing by itself: copy the site files (`index.html`, `404.html`, `manifest.json`, `robots.txt`, `sitemap.xml`, `css/`, `js/` including `js/vendor/`, `fonts/`, `images/`) into a clean folder and run `npx wrangler pages deploy <folder> --project-name happiness-bakery --branch main`.
 - Self-hosted fonts in `fonts/` (SIL Open Font License, licence texts alongside):
   Frank Ruhl Libre (headings) and Assistant (body), subset to Hebrew + basic Latin.
 - No tracking, no cookies, no third-party requests. A strict `Content-Security-Policy` meta tag
   (`default-src 'none'`, `form-action 'none'`, and a `connect-src` limited to the site's own `robots.txt` so Lighthouse's SEO audit can read it) allows only this site's own files,
-  so there are no inline scripts or `style` attributes.
+  so there are no inline scripts or `style` attributes. three.js is self-hosted in `js/vendor/` (v0.184.0, MIT, licence alongside) for the same reason.
 
 ## Files
 
 - `index.html`, `404.html`: the pages (Hebrew, right-to-left).
 - `css/site.css`: design tokens (colours with measured contrast in the header comment), layout, motion.
-- `js/site.js`: the phone order bar, the gallery display case, pointer tilt and the lightbox. No libraries.
+- `js/site.js`: WhatsApp links, the order builder, the phone order bar and the hero's pointer lean. No libraries.
+- `js/cake3d.js`: the `<happiness-cake-3d>` element, the cut cake in the order builder.
+- `js/vendor/three.module.min.js`, `three.core.min.js`: three.js, fetched only when the builder nears the screen.
 - `images/gallery/cake-N.png`: the original photos. `cake-N-hq.webp` and `cake-N-480.webp` are
   generated from them (same pixels or smaller, never enlarged).
-- `images/social-preview-2026-11.jpg`: the 1200x630 link preview.
+- `images/social-preview-2026-11.jpg`: the 1200x630 link preview (still the previous palette; re-render it from
+  `tools/social-preview/template.html` under a new filename when the template is restyled).
+
+## Order builder
+
+The form in `#build` (size, flavour, filling, pickup date, optional inscription, design idea) is plain radio buttons
+and inputs. `js/site.js` turns the choices into one WhatsApp message (`buildMessage`, a pure function) and puts it in
+the send button's link; nothing is sent anywhere else. A pickup date sooner than three days is allowed and marked
+as short notice in the message. Prices are not shown: they are agreed in the chat.
+
+The 3D cake shows what the form says and nothing more: the cut face takes the sponge and filling colours, the
+height follows the size, and the top carries the inscription. It is a stand-in, not the customer's design, and the
+page says so.
+
+- It draws on demand. After a short opening turn it stops; a frame is rendered only while something changes
+  (a choice, a drag, the turn buttons). There is no continuous motion, so there is nothing to pause.
+- The photo inside the element is the poster. It stays if WebGL is missing, three.js does not arrive within 12 s,
+  the browser is in data-saver mode, or JavaScript is off. The form and the WhatsApp link work either way.
+- Dragging has a button equivalent (the two turn buttons). Under `prefers-reduced-motion` changes apply at once.
 
 ## Motion
 
-- **Display case (gallery):** with motion allowed, `.vit` is a tall scroll track and `.vit__stage` pins inside it
-  while the five photos turn past in CSS 3D. One number drives it: `--p` (0 to 4, the photo in front), animated by
-  a CSS scroll timeline (`animation-timeline`) where the browser has one, written by `js/site.js` on scroll where
-  it does not. Buttons, swipes and keyboard focus all scroll the page to a photo's position; the page's own
-  scrolling is never intercepted. Each photo rests flat, uncropped and at its natural proportions.
-- **Elsewhere:** scroll-driven reveals (transform and clip only, text never fades), a reading-progress hairline,
-  piped edges that slide as they pass, a photo that leans toward the pointer, and a lightbox that grows out of
-  the tapped photo (View Transitions API).
-- **Still layout:** under `prefers-reduced-motion`, without JavaScript, or on a screen under 540px high, the
-  gallery is a plain photo grid and nothing animates.
+- The hero heading and photo rise once on load (transform only, text never fades), the gallery photos rise as they
+  scroll in where the browser has scroll timelines, and the hero photo leans toward a mouse pointer.
+- Under `prefers-reduced-motion` nothing animates.
 
 ## Local development
 
@@ -46,11 +59,14 @@ Then open `http://localhost:8000/`. (`404.html` uses root paths, as on the live 
 
 ## Updating content
 
-- **Contact details:** search `index.html` for `0507842532` (phone and WhatsApp) and for `instagram.com`.
+- **Contact details:** search `index.html` for `507842532` (phone and WhatsApp links) and for `instagram.com`, and update `PHONE` at the top of `js/site.js`.
   The same phone number also appears in the JSON-LD block in `<head>`.
-- **Gallery:** add the photo to `images/gallery/`, make the two WebP sizes, and copy one `<li class="shot">`
-  block in `index.html` (set `width`/`height`, `data-w`/`data-h` and the `alt` text).
-- **Testimonials:** edit the `<figure class="quote">` blocks in `index.html`.
+- **Gallery:** add the photo to `images/gallery/`, make the two WebP sizes, and copy one `<li class="work">`
+  block in `index.html` (set `width`/`height`, the `alt` text and the `data-wa` message). The crop inside the arch
+  is set per photo in `css/site.css` (`.work--name img`).
+- **Sizes, flavours, fillings:** edit the radio inputs in `#build`. A flavour's `data-color` is the colour the 3D
+  cake uses; a size's `data-name`, `data-cm` and `data-serves` go into the message.
+- **Testimonials and FAQ:** edit the `<figure class="quote">` and `<details class="qa">` blocks in `index.html`.
 
 ## Social preview
 
