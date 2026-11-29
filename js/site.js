@@ -29,18 +29,18 @@
    * @returns {string}
    */
   function buildMessage(o, today, comfortable) {
-    var date = 'לתאם';
+    var date = 'עוד לא נקבע, נתאם';
     if (/^\d{4}-\d{2}-\d{2}$/.test(o.date) && o.date >= today) {
       date = o.date.split('-').reverse().join('.') + (o.date < comfortable ? ' (התראה קצרה, אשמח לבדוק אם אפשר)' : '');
     }
     var lines = [
       'היי! אשמח להזמין עוגת בנטו',
-      'גודל: ' + o.sizeName + ' (' + o.cm + ' ס״מ · ' + o.serves.replace('–', '-') + ' סועדים)',
+      'גודל: ' + o.sizeName + ' (' + o.cm + ' ס״מ, ' + o.serves.replace('–', '-') + ' מנות)',
       'טעם: ' + o.base,
       'מילוי: ' + o.fill,
       'תאריך איסוף: ' + date
     ];
-    if (o.label) lines.push('כיתוב על העוגה: ' + o.label);
+    if (o.label) lines.push('כיתוב על העוגה: ״' + o.label + '״');
     lines.push('רעיון לעיצוב: ' + (o.idea || 'אשלח תמונה'));
     return lines.join('\n');
   }
@@ -60,8 +60,9 @@
   if (form && send && bubble) {
     var dateInput = form.elements.date;
     dateInput.min = dayFromNow(0);
-    var dateHint = document.getElementById('date-hint');
-    var dateHintText = dateHint ? dateHint.textContent : '';
+    var dateTip = document.getElementById('date-tip');
+    var datePast = document.getElementById('date-past');
+    var dockWaText = document.getElementById('dockWaText');
     var touched = false;
     var read = function () {
       var size = form.querySelector('input[name="size"]:checked');
@@ -78,8 +79,9 @@
       var text = buildMessage(o, dayFromNow(0), dayFromNow(SHORT_NOTICE_DAYS));
       bubble.textContent = text;
       send.href = waLink(text);
-      if (dateHint) dateHint.textContent = o.date && o.date < dayFromNow(0) ? 'התאריך הזה כבר עבר, אז בהודעה כתוב ״לתאם״.' : dateHintText;
-      if (touched && dockWa) dockWa.href = send.href;
+      var past = Boolean(o.date) && o.date < dayFromNow(0);
+      if (dateTip && datePast) { dateTip.hidden = past; datePast.hidden = !past; }
+      if (touched && dockWa) { dockWa.href = send.href; if (dockWaText) dockWaText.textContent = 'שלחו הזמנה'; }
       var summary = o.sizeName + ' · ' + o.base + ' · ' + o.fill;
       if (pill) pill.textContent = summary;
       if (cake) {
@@ -88,7 +90,7 @@
         cake.setAttribute('filling', o.fillColor);
         cake.setAttribute('label', o.label);
         var canvas = cake.querySelector('canvas');
-        if (canvas) canvas.setAttribute('aria-label', 'הדמיה של עוגה חתוכה: ' + summary + (o.label ? ', עם הכיתוב ' + o.label : ''));
+        if (canvas) canvas.setAttribute('aria-label', 'הדמיה של עוגה חתוכה: ' + [o.sizeName, o.base, o.fill].join(', ') + (o.label ? ', עם הכיתוב ' + o.label : ''));
       }
     };
     form.addEventListener('input', function () { touched = true; render(); });

@@ -23,8 +23,25 @@ Live site: [https://happiness-bakery-ayo.pages.dev/](https://happiness-bakery-ay
 - `js/vendor/three.module.min.js`, `three.core.min.js`: three.js, fetched only when the builder nears the screen.
 - `images/gallery/cake-N.png`: the original photos. `cake-N-hq.webp` and `cake-N-480.webp` are
   generated from them (same pixels or smaller, never enlarged).
-- `images/social-preview-2026-11.jpg`: the 1200x630 link preview (still the previous palette; re-render it from
-  `tools/social-preview/template.html` under a new filename when the template is restyled).
+- `images/social-preview-2026-11b.jpg`: the 1200x630 link preview, rendered from `tools/social-preview/template.html`.
+- `images/brand/`: the logo ("the Arch") as outline-only SVG: `mark.svg`, `lockup.svg` and their reversed
+  versions for dark backgrounds, `tile.svg` (the mark on blush, for square and round crops) and
+  `profile-1080.png` for profile pictures. `images/icon.svg`, `favicon-arch.ico`, `apple-touch-icon-arch.png`,
+  `icon-192.png` and `icon-512.png` are the tab and home-screen icons.
+
+## Logo
+
+The mark is the arch that frames every cake on the site, a serif H and a rose cherry on top. Colours and type are
+the site's own (plum `#2E1A26`, rose `#9C4F6E`, Frank Ruhl Libre, Assistant for the Hebrew line).
+
+- Rebuild the SVG files with `python -B tools/brand/build-logo.py` (needs `fonttools` and `brotli`). It converts the
+  letters to outlines from the fonts in `fonts/`, so the files render anywhere without a font.
+- The PNG and ICO sizes are headless-Chrome screenshots of `tile.svg` and `icon.svg` scaled up to 1080 px and
+  1024 px (in a page, as an `<img>` at that width), then scaled down with ffmpeg. The ICO holds 16 and 32 px.
+- The header and the 404 page use the mark inline (`#i-mark` in the sprite). If the mark changes, copy the new
+  markup from `images/brand/mark-symbol.txt` into both.
+- Keep clear space of at least the cherry's width around the mark, and do not recolour it outside the two
+  versions provided.
 
 ## Order builder
 

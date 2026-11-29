@@ -135,7 +135,9 @@ main:focus { outline: none; }
 /* ---------- Header ---------- */
 .top { padding-block: 16px; }
 .top__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }
+/* The logo keeps its own order (mark, then wordmark) on a right-to-left page. */
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); direction: ltr; }
+.brand__mark { width: 34px; height: 42px; flex: none; }
 .brand__name { font-family: var(--display); font-weight: 700; font-size: 27px; letter-spacing: -0.01em; }
 .brand__dot { color: var(--rose); }
 .nav { display: none; }
@@ -359,3 +361,11 @@ main:focus { outline: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print { .dock, .stage__turn { display: none; } }
+
+/* Narrow phones: mark, wordmark and the WhatsApp pill share one 280px row. */
+@media (max-width: 380px) {
+    .brand { gap: 8px; }
+    .brand__mark { width: 26px; height: 32px; }
+    .brand__name { font-size: 23px; }
+    .top .btn--rose-line { padding-inline: 12px; gap: 6px; }
+}
